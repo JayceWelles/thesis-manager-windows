@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<service>
+  <id>ThesisManager</id>
+  <name>Thesis Manager (论文管理系统)</name>
+  <description>本地优先、全开源、零遥测的论文文献管理与写作系统本地服务（严格仅监听 127.0.0.1:8765）</description>
+  <executable>%BASE%\..\python\python.exe</executable>
+  <arguments>-m app.run</arguments>
+  <workingdirectory>%BASE%\..\backend</workingdirectory>
+  <env name="PYTHONUTF8" value="1" />
+  <env name="PYTHONIOENCODING" value="utf-8:replace" />
+  <env name="PYTHONNOUSERSITE" value="1" />
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <logpath>%BASE%\..\logs\service</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+  <onfailure action="restart" delay="5 sec" />
+  <onfailure action="restart" delay="15 sec" />
+  <onfailure action="none" />
+  <resetfailure>1 hour</resetfailure>
+</service>

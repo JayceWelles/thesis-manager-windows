@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  论文管理系统 v1.0.0 — macOS 开机自启（可选，本机操作）
+  安装方法（在 Mac 的终端里）：
+    cp packaging/mac/com.thesis-manager.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.thesis-manager.plist
+  停止自启：launchctl unload ~/Library/LaunchAgents/com.thesis-manager.plist
+  注意：ProgramArguments 指向 .app 内可执行文件；若用便携版，
+  把第一个参数改成便携文件夹里 .venv-mac/bin/python，第二个改成 -m，
+  再加一行 <string>app.run</string>，并把 WorkingDirectory 改成便携文件夹里的 backend/。
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.thesis-manager</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Applications/ThesisManager.app/Contents/MacOS/ThesisManager</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>THESIS_ENV</key>
+    <string>production</string>
+    <key>THESIS_HOST</key>
+    <string>127.0.0.1</string>
+    <key>THESIS_PORT</key>
+    <string>8765</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/REPLACE_WITH_USERNAME/Library/Application Support/ThesisManager/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/REPLACE_WITH_USERNAME/Library/Application Support/ThesisManager/logs/launchd.err.log</string>
+</dict>
+</plist>
